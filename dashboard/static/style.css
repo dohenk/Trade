@@ -1,0 +1,134 @@
+/* ── Reset & base ────────────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --bg:        #0d1117;
+  --surface:   #161b22;
+  --border:    #30363d;
+  --text:      #e6edf3;
+  --muted:     #8b949e;
+  --green:     #3fb950;
+  --red:       #f85149;
+  --yellow:    #d29922;
+  --blue:      #58a6ff;
+  --accent:    #1f6feb;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Segoe UI', system-ui, sans-serif;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+/* ── Header ──────────────────────────────────────────────────────── */
+header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 24px;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.brand { display: flex; align-items: center; gap: 10px; }
+.logo { font-size: 22px; }
+h1 { font-size: 18px; font-weight: 700; }
+h1 .sub { font-size: 12px; color: var(--muted); font-weight: 400; margin-left: 8px; }
+
+.controls { display: flex; align-items: center; gap: 10px; }
+
+/* ── Buttons ─────────────────────────────────────────────────────── */
+.btn {
+  padding: 7px 16px;
+  border: none;
+  border-radius: 6px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: opacity .15s, transform .1s;
+}
+.btn:disabled { opacity: .35; cursor: not-allowed; }
+.btn:not(:disabled):hover { opacity: .85; }
+.btn:not(:disabled):active { transform: scale(.97); }
+.btn-green  { background: var(--green);  color: #0d1117; }
+.btn-red    { background: var(--red);    color: #fff; }
+.btn-gray   { background: var(--border); color: var(--text); }
+
+/* ── Badge ───────────────────────────────────────────────────────── */
+.badge {
+  padding: 4px 10px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .5px;
+}
+.badge-running { background: #1a3a1f; color: var(--green); border: 1px solid var(--green); }
+.badge-stopped { background: #2a1515; color: var(--red);   border: 1px solid var(--red); }
+
+/* ── Main layout ─────────────────────────────────────────────────── */
+main { padding: 24px; display: flex; flex-direction: column; gap: 20px; max-width: 1400px; margin: 0 auto; }
+
+/* ── KPI grid ────────────────────────────────────────────────────── */
+.kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+  gap: 14px;
+}
+
+.kpi { text-align: center; padding: 16px 12px; }
+.kpi-label { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: .5px; margin-bottom: 8px; }
+.kpi-value { font-size: 22px; font-weight: 700; font-variant-numeric: tabular-nums; }
+
+/* ── Signal banner ───────────────────────────────────────────────── */
+.signal-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 20px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  font-weight: 700;
+  font-size: 15px;
+  transition: background .3s, border-color .3s;
+}
+.signal-banner.buy  { background: #0d2e14; border-color: var(--green); color: var(--green); }
+.signal-banner.sell { background: #2a1010; border-color: var(--red);   color: var(--red); }
+.signal-banner.hold { background: var(--surface); border-color: var(--border); color: var(--muted); }
+.tick { font-size: 12px; font-weight: 400; color: var(--muted); }
+
+/* ── Card ────────────────────────────────────────────────────────── */
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 20px;
+}
+.card h2 { font-size: 14px; font-weight: 600; color: var(--muted); margin-bottom: 16px; }
+.count { font-size: 12px; font-weight: 400; margin-left: 8px; background: var(--border); padding: 2px 8px; border-radius: 10px; }
+
+/* ── Chart ───────────────────────────────────────────────────────── */
+.chart-card canvas { max-height: 300px; }
+
+/* ── Table ───────────────────────────────────────────────────────── */
+.table-wrap { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-size: 13px; }
+th { color: var(--muted); font-weight: 600; text-align: left; padding: 8px 12px; border-bottom: 1px solid var(--border); white-space: nowrap; }
+td { padding: 9px 12px; border-bottom: 1px solid #1c2128; white-space: nowrap; }
+tr:last-child td { border-bottom: none; }
+tr:hover td { background: #1c2128; }
+
+.side-buy  { color: var(--green); font-weight: 700; }
+.side-sell { color: var(--red);   font-weight: 700; }
+.pnl-pos   { color: var(--green); }
+.pnl-neg   { color: var(--red); }
+.pnl-na    { color: var(--muted); }
+
+/* ── Colors for KPI values ───────────────────────────────────────── */
+.val-pos { color: var(--green); }
+.val-neg { color: var(--red); }
+.val-neu { color: var(--text); }

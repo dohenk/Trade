@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Trade Bot Dashboard</title>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <span class="logo">⚡</span>
+      <h1>Trade Bot <span class="sub">BTC/USDT · SMA 10/30</span></h1>
+    </div>
+    <div class="controls">
+      <button id="btn-start" class="btn btn-green">▶ 시작</button>
+      <button id="btn-stop"  class="btn btn-red"  disabled>■ 정지</button>
+      <button id="btn-reset" class="btn btn-gray">↺ 초기화</button>
+      <span id="status-badge" class="badge badge-stopped">STOPPED</span>
+    </div>
+  </header>
+
+  <main>
+    <!-- KPI cards -->
+    <section class="kpi-grid">
+      <div class="card kpi">
+        <div class="kpi-label">현재가 (BTC/USDT)</div>
+        <div class="kpi-value" id="kpi-price">—</div>
+      </div>
+      <div class="card kpi">
+        <div class="kpi-label">총 자산 (USDT)</div>
+        <div class="kpi-value" id="kpi-equity">—</div>
+      </div>
+      <div class="card kpi">
+        <div class="kpi-label">실현 손익</div>
+        <div class="kpi-value" id="kpi-pnl">—</div>
+      </div>
+      <div class="card kpi">
+        <div class="kpi-label">승률</div>
+        <div class="kpi-value" id="kpi-winrate">—</div>
+      </div>
+      <div class="card kpi">
+        <div class="kpi-label">USDT 잔고</div>
+        <div class="kpi-value" id="kpi-usdt">—</div>
+      </div>
+      <div class="card kpi">
+        <div class="kpi-label">BTC 보유</div>
+        <div class="kpi-value" id="kpi-btc">—</div>
+      </div>
+      <div class="card kpi">
+        <div class="kpi-label">Fast MA (10)</div>
+        <div class="kpi-value" id="kpi-fast-ma">—</div>
+      </div>
+      <div class="card kpi">
+        <div class="kpi-label">Slow MA (30)</div>
+        <div class="kpi-value" id="kpi-slow-ma">—</div>
+      </div>
+    </section>
+
+    <!-- Signal banner -->
+    <div id="signal-banner" class="signal-banner hold">
+      <span id="signal-text">신호: HOLD</span>
+      <span id="tick-count" class="tick">틱: 0</span>
+    </div>
+
+    <!-- Price chart -->
+    <section class="card chart-card">
+      <h2>가격 차트 (BTC/USDT)</h2>
+      <canvas id="price-chart"></canvas>
+    </section>
+
+    <!-- Trade history -->
+    <section class="card">
+      <h2>거래 내역 <span id="trade-count" class="count">0건</span></h2>
+      <div class="table-wrap">
+        <table id="trade-table">
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>방향</th>
+              <th>가격 (USDT)</th>
+              <th>수량 (BTC)</th>
+              <th>금액 (USDT)</th>
+              <th>손익 (USDT)</th>
+              <th>시간</th>
+            </tr>
+          </thead>
+          <tbody id="trade-tbody"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
